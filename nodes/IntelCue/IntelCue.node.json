@@ -1,0 +1,9 @@
+{
+  "node": "n8n-nodes-intelcue.intelCue",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": ["Marketing & Content", "Analytics"],
+  "resources": {
+    "credentialDocumentation": [{ "url": "https://intelcue.ai/app/connect" }]
+  }
+}
