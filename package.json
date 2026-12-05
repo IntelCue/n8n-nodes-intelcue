@@ -3,7 +3,6 @@
   "version": "0.1.0",
   "description": "n8n community node for IntelCue: read your competitor and market intelligence, and start workflows when something new happens.",
   "license": "MIT",
-  "private": true,
   "homepage": "https://intelcue.ai",
   "keywords": [
     "n8n-community-node-package",
