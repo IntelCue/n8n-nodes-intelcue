@@ -57,8 +57,35 @@ Starts a workflow when IntelCue has something new. It checks every time you set 
 - Adding a new source brings in its recent history at once, which will fire **New Intel Item**
   for those items.
 
-A good first workflow: **New Marketing Opportunity** → an AI step that takes the `prompt`
-field → post the draft where you publish.
+## Example workflows
+
+**1. Turn each weekly opportunity into a draft**
+
+1. Add an **IntelCue Trigger** and set **Event** to *New Marketing Opportunity*.
+2. Add an AI step (for example the OpenAI or Anthropic node) and pass it the record's `prompt`
+   field. It is already filled in with your market and competitors, so it needs no editing.
+3. Send the result where you publish or review it, such as Slack, email or a Notion page. The
+   record's `title` and `why` explain why this is worth posting about.
+
+**2. Post high-severity competitor moves to a team channel**
+
+1. Add an **IntelCue Trigger**, set **Event** to *New Competitive Alert* and **Severity** to *High*.
+2. Add a Slack, Microsoft Teams or email step.
+3. Build the message from `insight` (what changed), `sourceName` (where it was spotted) and
+   `severity`.
+
+**3. Email the weekly brief**
+
+1. Add an **IntelCue Trigger** and set **Event** to *New Weekly Brief*.
+2. Add a Gmail or Send Email step.
+3. Use `headline` as the subject and `subheadline` plus `topKeywords` in the body.
+
+**4. Let an AI Agent read your market on demand**
+
+1. Add an **AI Agent** to a workflow and attach the **IntelCue** node as one of its tools.
+2. Ask it things like "What are the top competitor alerts this week?" The node's resources
+   (alerts, trending topics, keywords, opportunities and more) are read-only, so the agent can
+   look but cannot change anything in your workspace.
 
 ## Development
 
@@ -66,8 +93,4 @@ field → post the draft where you publish.
 npm ci
 npm run lint
 npm run build
-npm test
 ```
-
-`npm run test:e2e` runs the trigger against a live IntelCue API. The tests live in
-`../n8n-tests` on purpose; see the README there.
