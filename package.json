@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-intelcue",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "n8n community node for IntelCue: read your competitor and market intelligence, and start workflows when something new happens.",
   "license": "MIT",
   "homepage": "https://intelcue.ai",

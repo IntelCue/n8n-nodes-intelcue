@@ -33,15 +33,15 @@ function getManyOperation(resource: string, plural: string, url: string): INodeP
 	};
 }
 
-function limitField(resource: string, fallback: number, max: number): INodeProperties {
+function limitField(resource: string, max: number): INodeProperties {
 	return {
 		displayName: 'Limit',
 		name: 'limit',
 		type: 'number',
-		// The API caps opportunities and briefs at 20, so a flat default of 50 would be invalid for them.
-		// eslint-disable-next-line n8n-nodes-base/node-param-default-wrong-for-limit
-		default: fallback,
-		typeOptions: { minValue: 1, maxValue: max },
+		default: 50,
+		// Opportunities and briefs are capped at 20 by the API, which clamps a larger value,
+		// so only the lists that allow more than the default get a maximum here.
+		typeOptions: { minValue: 1, ...(max >= 50 ? { maxValue: max } : {}) },
 		description: 'Max number of results to return',
 		displayOptions: { show: { resource: [resource], operation: ['getAll'] } },
 		routing: { send: { type: 'query', property: 'limit' } },
@@ -132,7 +132,7 @@ export const properties: INodeProperties[] = [
 
 	// Competitive alerts: moves detected in the sources tracked as competitors.
 	getManyOperation('competitiveAlert', 'competitive alerts', '/competitive-alerts'),
-	limitField('competitiveAlert', 50, 100),
+	limitField('competitiveAlert', 100),
 	filtersField('competitiveAlert', [
 		{
 			displayName: 'Severity',
@@ -148,7 +148,7 @@ export const properties: INodeProperties[] = [
 
 	// Intel items: everything ingested from the workspace's sources.
 	getManyOperation('intelItem', 'intel items', '/intel'),
-	limitField('intelItem', 50, 100),
+	limitField('intelItem', 100),
 	filtersField('intelItem', [
 		{
 			displayName: 'Category',
@@ -174,7 +174,7 @@ export const properties: INodeProperties[] = [
 
 	// Keywords and hashtags.
 	getManyOperation('keyword', 'keywords', '/keywords'),
-	limitField('keyword', 50, 100),
+	limitField('keyword', 100),
 	filtersField('keyword', [
 		{
 			displayName: 'Trend',
@@ -189,13 +189,13 @@ export const properties: INodeProperties[] = [
 
 	// This week's ranked marketing opportunities, each with a ready-to-run prompt.
 	getManyOperation('opportunity', 'opportunities', '/opportunities'),
-	limitField('opportunity', 5, 20),
+	limitField('opportunity', 20),
 
 	getManyOperation('source', 'sources', '/sources'),
 
 	// Trending topics, strongest first.
 	getManyOperation('trendingTopic', 'trending topics', '/trending-topics'),
-	limitField('trendingTopic', 50, 100),
+	limitField('trendingTopic', 100),
 	filtersField('trendingTopic', [
 		{
 			displayName: 'Minimum Momentum',
@@ -210,6 +210,6 @@ export const properties: INodeProperties[] = [
 
 	// Weekly Front Page briefs (generated on Saturdays).
 	getManyOperation('weeklyBrief', 'weekly briefs', '/briefs'),
-	limitField('weeklyBrief', 5, 20),
+	limitField('weeklyBrief', 20),
 	filtersField('weeklyBrief', [sinceFilter('Only return briefs published after this time')]),
 ];
